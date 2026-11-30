@@ -1,8 +1,8 @@
- <div class="container mt-5">
-    <h1 class="mb-4">My Expenses</h1>
+ <div class="container mt-5 cu-dashboard-page">
+    <h1 class="cu-dashboard-title mb-4">My Expenses</h1>
 
     <!-- Total Expenses -->
-    <div class="card mb-4">
+    <div class="card mb-4 cu-dashboard-card">
         <div class="card-body">
             <h5 class="card-title">Total Expenses</h5>
             <h3 id="total-expenses">${{totalExpenses}}</h3>
@@ -24,7 +24,7 @@
     {{/if}}
 
     <!-- Add Expense Form -->
-    <div class="card mb-4">
+    <div class="card mb-4 cu-dashboard-card dashboard-anchor" id="add-expense">
         <div class="card-body">
             <h5 class="card-title">Add an Expense</h5>
 
@@ -73,7 +73,21 @@
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <div class="mb-3">
+                    <label for="savingsid" class="form-label">Savings Account</label>
+                    <select
+                        class="form-select"
+                        id="savingsid"
+                        name="savingsid"
+                    >
+                        <option value="" selected>No savings account selected</option>
+                        {{#each savingsAccounts}}
+                            <option value="{{savingsid}}">{{accountname}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-dark">
                     Add Expense
                 </button>
             </form>
@@ -88,7 +102,7 @@
     {{/if}}
 
     <!-- Add Recurring Expense Form -->
-    <div class="card mb-4">
+    <div class="card mb-4 cu-dashboard-card dashboard-anchor" id="add-recurring-expense">
         <div class="card-body">
             <h5 class="card-title">Add a Recurring Expense</h5>
             <p class="text-muted">
@@ -182,7 +196,7 @@
                     >
                 </div>
 
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-dark">
                     Add Recurring Expense
                 </button>
             </form>
@@ -190,14 +204,14 @@
     </div>
 
     <!-- Recurring Expense Schedules -->
-    <div class="mb-4">
-        <h3 class="mb-3">My Recurring Expenses</h3>
+    <div class="mb-4 dashboard-anchor" id="recurring-expenses">
+        <h3 class="cu-dashboard-title mb-3">My Recurring Expenses</h3>
 
         {{#if hasRecurringExpenses}}
             <div class="row">
                 {{#each recurringExpenses}}
                     <div class="col-md-6 mb-4">
-                        <div class="card h-100">
+                        <div class="card h-100 cu-dashboard-card">
                             <div class="card-body">
                                 <h5 class="card-title">
                                     {{expense_name}}
@@ -228,7 +242,7 @@
                                 {{/if}}
 
                                 <details class="mt-3">
-                                    <summary class="btn btn-outline-primary btn-sm">
+                                    <summary class="btn btn-dark btn-sm">
                                         Edit Recurring Expense
                                     </summary>
 
@@ -316,7 +330,7 @@
                                             >
                                         </div>
 
-                                        <button type="submit" class="btn btn-primary btn-sm">
+                                        <button type="submit" class="btn btn-dark btn-sm">
                                             Save Changes
                                         </button>
                                     </form>
@@ -329,7 +343,7 @@
                                         >
                                             <button
                                                 type="submit"
-                                                class="btn btn-warning btn-sm"
+                                                class="btn btn-dark btn-sm"
                                             >
                                                 Stop
                                             </button>
@@ -343,7 +357,7 @@
                                     >
                                         <button
                                             type="submit"
-                                            class="btn btn-danger btn-sm"
+                                            class="btn btn-dark btn-sm"
                                         >
                                             Delete
                                         </button>
@@ -366,13 +380,19 @@
         {{#if hasExpenses}}
             {{#each expenses}}
                 <div class="col-md-4 mb-4">
-                    <div class="card h-100">
+                    <div class="card h-100 cu-dashboard-card">
                         <div class="card-body">
                             <h5 class="card-title">{{expense_name}}</h5>
                             <h4 class="card-text">${{amount}}</h4>
                             <p class="card-text">
                                 Category: {{category}}
                             </p>
+
+                            <form action="/expenses/{{expense_id}}/delete" method="POST">
+                                <button type="submit" class="btn btn-dark btn-sm">
+                                    Delete
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -380,7 +400,7 @@
         {{else}}
             {{#unless errorMessage}}
                 <div class="col-12 text-center">
-                    <p>You don't have any expenses recorded yet.</p>
+                    <p class="text-muted">You don't have any expenses yet.</p>
                 </div>
             {{/unless}}
         {{/if}}
