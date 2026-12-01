@@ -65,11 +65,11 @@ Creative functions for interpreting data
 - Forgot Password implementation
 
 ### 11/18 TA Meeting Notes:
-- Dashboard/home page done
+- Dashboard/home page done 
 - Income and Expensis updated
 - Work on profile page tonight
-- Exam tonight
+- Exam tonight 
 - Think about presentation
 - Navbar more consistent
-- Tomorrow will host site for lab
+- Tomorrow will host site for the lab
 - Donuts
