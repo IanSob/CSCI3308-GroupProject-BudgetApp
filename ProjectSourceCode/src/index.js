@@ -1582,12 +1582,13 @@ app.post('/updatepassword', auth, rightUserWithPass, async (req, res) => {
   {
     try 
     {
+      // The password is set directly since the rightUserWithPass middleware checks the user and password are right
       const hash = await bcrypt.hash(newPassword, 10);
       await db.none("UPDATE users SET password = $1 WHERE username = $2", [hash, username]);
       res.redirect(303, "/settings");
     }catch(err) 
     {
-      res.status(500).send("There was an error updating your email.");
+      res.status(500).send("There was an error updating your password.");
     }
   }
 });

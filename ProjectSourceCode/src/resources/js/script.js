@@ -135,7 +135,9 @@ function setModalForm(showItems, formAction, modalTitle)
         }
         // Hide and not require non showItems
         else
-        {
+        {   
+            item.input.value = "";
+            item.input.setCustomValidity("");
             item.wrapper.setAttribute('hidden', '');
             item.input.removeAttribute('required');
         }

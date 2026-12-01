@@ -1,25 +1,93 @@
-<div class="row justify-content-center mt-4">
-    <h1>Profile</h1>
-    {{> message}}
-    <h3>Name: {{> include_name}}</h3>
-    <h3>Username: {{> include_username}}</h3>
-    <h3>Email: {{> include_email}}</h3>
-    <div class="row">
-        <div class="col-sm">
-            <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['emailWrapper'], '/updateemail', 'Change Email')">Change Email</button>
+{{!-- Style and code adapted from financials hbs --}}
+<div class="container py-4 ffs-dashboard">
+  <!-- ===================================
+       PAGE HEADER
+       =================================== -->
+  {{> message}}
+
+  <div class="d-flex flex-wrap gap-3
+              justify-content-between
+              align-items-center mb-4">
+ 
+    <div>
+      <p class="dashboard-eyebrow mb-1">
+        YOUR PROFILE
+      </p>
+ 
+      <h1 class="dashboard-heading mb-1">
+        Edit Profile
+      </h1>
+ 
+      <p class="text-muted mb-0">
+        Change settings for your account.
+      </p>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+ 
+    <!-- Name -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm summary-card savings-card">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Name</h5>
+ 
+          <h2 class="summary-value mb-3">{{> include_name}}</h2>
+ 
+          <p class="small text-muted mb-0">
+            What you want to be called.
+          </p>
+
+          <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['nameWrapper'], '/updatename', 'Change Name')">Change Name</button>
         </div>
-        <div class="col-sm">
-            <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['passwordWrapper', 'passwordConfirmWrapper'], '/updatepassword', 'Change Password')">Change Password</button>
+      </div>
+    </div>
+
+    <!-- Username -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm summary-card savings-card">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Username</h5>
+ 
+          <h2 class="summary-value mb-3">{{> include_username}}</h2>
+ 
+          <p class="small text-muted mb-0">
+            A unique identifier to your account.
+          </p>
+
+          <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['usernameWrapper'], '/updateusername', 'Change Username')">Change Username</button>
         </div>
-        <div class="col-sm">
-            <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['usernameWrapper'], '/updateusername', 'Change Username')">Change Username</button>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-12 col-md-4">
+      <div class="card h-100 shadow-sm summary-card savings-card">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Email</h5>
+ 
+          <h2 class="summary-value mb-3">{{> include_email}}</h2>
+ 
+          <p class="small text-muted mb-0">
+            How we should contact you.
+          </p>
+
+          <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['emailWrapper'], '/updateemail', 'Change Email')">Change Email</button>
         </div>
-        <div class="col-sm">
-            <button class="btn btn-outline-dark mt-3" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['nameWrapper'], '/updatename', 'Change Name')">Change Name</button>
+      </div>
+    </div>
+
+    {{!-- Change password and delete account --}}
+    <div class="row mt-3">
+        <div class="col">
+            <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm(['passwordWrapper', 'passwordConfirmWrapper'], '/updatepassword', 'Change Password')">Change Password</button>
+        </div>
+
+        <div class="col text-end">
+            <button class="btn btn-outline-dark btn-danger" data-bs-toggle="modal" data-bs-target="#event_modal" onclick="setModalForm([], '/deleteaccount', 'Delete Your Account'); alert('Submitting this form will delete your account!! This cannot be undone.');">Delete Account</button>
         </div>
     </div>
 </div>
-
 
 {{!-- Modal --}}
 <div class="modal" id="event_modal">
