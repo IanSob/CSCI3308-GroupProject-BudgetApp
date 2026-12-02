@@ -1473,7 +1473,8 @@ const updateErrorMessages =
   "Email is taken.",
   "Invalid name.",
   "Invalid password.",
-  "Invalid username."
+  "Invalid username.",
+  "Username is taken."
 ];
 app.get('/settings', auth, async (req, res) => {
   username = req.session.user.username
@@ -1515,10 +1516,8 @@ const rightUserWithPass = async (req, res, next) => {
     usr = await db.one("SELECT * FROM users WHERE username = $1", [req.session.user.username]);
     if(!(await bcrypt.compare(req.body.currentPassword, usr.password)))
     {
-      console.log("Bcrypt false");
       return res.redirect('/settings?errorCode=0');
     }
-    console.log("Bcrypt success.")
     next();
   }
   catch (err)
@@ -1590,6 +1589,56 @@ app.post('/updatepassword', auth, rightUserWithPass, async (req, res) => {
     {
       res.status(500).send("There was an error updating your password.");
     }
+  }
+});
+
+app.post('/updateusername', auth, rightUserWithPass, async (req, res) =>
+{
+  username = req.session.user.username;
+  newUsername = req.body.username;
+
+  if(validation.validateUsername(newUsername))
+  {
+    res.redirect('/settings?errorCode=4');
+  }
+  else
+  {
+    try 
+    {
+      // Username already exists
+      if((await db.any("SELECT username FROM users WHERE username = $1", [newUsername])).length > 0)
+      {
+        res.redirect('/settings?errorCode=5');
+      }
+      else
+      {
+        await db.none("UPDATE users SET username = $1 WHERE username = $2", [newUsername, username]);
+        req.session.user = {username: newUsername};
+        res.redirect(303, "/settings");
+      }
+    }catch(err) 
+    {
+      res.status(500).send("There was an error updating your username.");
+    }
+  }
+});
+
+app.post('/deleteaccount', auth, rightUserWithPass, async (req, res) =>
+{
+  try
+  {
+    await db.none("DELETE FROM users WHERE username = $1", [req.session.user.username]);
+    
+    // log out
+    req.session.destroy(err => {
+    if (err) return res.status(500).send('Unable to log out.');
+    res.clearCookie('connect.sid');
+    res.redirect(303, '/login');
+    });
+  }
+  catch (err)
+  {
+    res.status(500).send("There was an error deleting your account.");
   }
 });
 

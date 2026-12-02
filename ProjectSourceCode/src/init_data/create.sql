@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS userSavings
     username VARCHAR(50) NOT NULL,
     accountName VARCHAR(50) NOT NULL,
     amount DECIMAL(12,2) NOT NULL DEFAULT 0,
-    FOREIGN KEY (username) REFERENCES users(username)
+    FOREIGN KEY (username) REFERENCES users(username) ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 -- Upgrade Docker volumes created before users could add multiple savings accounts.
@@ -49,7 +49,7 @@ BEGIN
             ALTER COLUMN accountName DROP DEFAULT,
             DROP CONSTRAINT usersavings_pkey,
             ADD PRIMARY KEY (savingsID),
-            ADD FOREIGN KEY (username) REFERENCES users(username) NOT VALID;
+            ADD FOREIGN KEY (username) REFERENCES users(username) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID;
     END IF;
 END;
 $$;
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS userIncome
     incomeName VARCHAR(50) NOT NULL,
     incomeType VARCHAR(50) NOT NULL,
     amount DECIMAL(12,2) NOT NULL DEFAULT 0,
-    FOREIGN KEY (username) REFERENCES users(username)
+    FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE ON UPDATE CASCADE
 );
 ALTER TABLE userIncome
 ADD COLUMN IF NOT EXISTS hoursPerWeek DECIMAL(5,2)
@@ -76,14 +76,17 @@ CREATE TABLE IF NOT EXISTS expenses
     expense_name VARCHAR(100) NOT NULL,
     amount DECIMAL(10,2) NOT NULL,
     category VARCHAR(50) NOT NULL,
-    FOREIGN KEY (username) REFERENCES users(username)
+    FOREIGN KEY (username) REFERENCES users(username) ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+ALTER TABLE expenses 
+ADD COLUMN IF NOT EXISTS savingsid INTEGER;
 
 -- Recurring expenses schedules
 CREATE TABLE IF NOT EXISTS recurring_expenses
 (
     recurring_expense_id SERIAL PRIMARY KEY,
-    username VARCHAR(50) NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+    username VARCHAR(50) NOT NULL REFERENCES users(username) ON DELETE CASCADE ON UPDATE CASCADE,
     expense_name VARCHAR(100) NOT NULL,
     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
     category VARCHAR(50) NOT NULL,
