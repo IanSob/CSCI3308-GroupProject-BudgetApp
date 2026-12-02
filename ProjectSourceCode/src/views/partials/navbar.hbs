@@ -97,11 +97,14 @@
         <!-- LOGGED-IN RIGHT SIDE NAVIGATION -->
         <ul class="navbar-nav align-items-xl-center gap-xl-2">
 
-          <!-- Settings is planned but does not have a route yet. -->
+          <!-- Settings -->
           <li class="nav-item">
-            <span class="nav-link app-nav-soon" aria-disabled="true">
-              Settings <span class="app-soon-label">Soon</span>
-            </span>
+            <a class="nav-link {{#if activeSettings}}active fw-semibold{{/if}}"
+            href="/settings"
+            {{#if activeSettings}}aria-current="page"{{/if}}
+            >
+              Settings
+            </a>
           </li>
 
           <!-- Logout -->
