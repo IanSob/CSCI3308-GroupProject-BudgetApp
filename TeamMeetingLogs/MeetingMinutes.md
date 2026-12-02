@@ -73,3 +73,6 @@ Creative functions for interpreting data
 - Navbar more consistent
 - Tomorrow will host site for the lab
 - Donuts
+
+12/2 Meeting Notes:
+- Resetting database
