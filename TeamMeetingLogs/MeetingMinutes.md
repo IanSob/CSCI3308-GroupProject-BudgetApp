@@ -2,7 +2,7 @@
 
 ### 10/27/2026 - Group Meeting
 ##### Questions:
-- Do we need to keep logs of these meetings or only with TA?
+- Do we need to keep logs of these meetings or only with our TA?
 - Has everyone pushed their wireframes to GitHub?
 - What do we want to put in the app?
 
