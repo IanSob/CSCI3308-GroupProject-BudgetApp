@@ -2,7 +2,7 @@
 
 ### 10/27/2026 - Group Meeting
 ##### Questions:
-- Do we need to keep logs of these meetings or only with TA?
+- Do we need to keep logs of these meetings or only with our TA?
 - Has everyone pushed their wireframes to GitHub?
 - What do we want to put in the app?
 
@@ -65,11 +65,11 @@ Creative functions for interpreting data
 - Forgot Password implementation
 
 ### 11/18 TA Meeting Notes:
-- Dashboard/home page done
+- Dashboard/home page done 
 - Income and Expensis updated
 - Work on profile page tonight
-- Exam tonight
+- Exam tonight 
 - Think about presentation
 - Navbar more consistent
-- Tomorrow will host site for lab
+- Tomorrow will host site for the lab
 - Donuts
